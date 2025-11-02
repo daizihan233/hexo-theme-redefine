@@ -422,11 +422,15 @@ footer:
 # Docs: https://redefine-docs.ohevan.com/inject
 inject:
   # Whether to enable inject
-  enable: false
+  enable: true
   # Inject custom head html code
   head: 
-    -
-    -
+    - <script src="//unpkg.com/heti/umd/heti-addon.min.js"></script>
+    - <script>
+    -   const heti = new Heti('.heti');
+    -   heti.autoSpacing(); // 自动进行中西文混排美化和标点挤压
+    - </script>
+    - <link rel="stylesheet" href="//unpkg.com/heti/umd/heti.min.css">
   # Inject custom footer html code
   footer:
     -
